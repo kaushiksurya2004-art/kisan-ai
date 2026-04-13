@@ -1,0 +1,20 @@
+Soil fertility mapping is a scientific approach used to assess and visualize
+the spatial distribution of soil nutrients across agricultural landscapes.
+In India, soil fertility mapping supports site-specific nutrient management
+and efficient fertilizer use.
+
+This process involves collection of geo-referenced soil samples,
+laboratory analysis, and creation of digital maps using GIS tools.
+Maps indicate nutrient status such as nitrogen, phosphorus, potassium,
+and micronutrient availability.
+
+Soil fertility maps help farmers apply fertilizers based on actual needs,
+reducing wastage and improving crop productivity.
+They also support government planning and advisory services.
+
+Fertility mapping is especially useful in precision agriculture,
+where inputs are optimized for different field zones.
+It improves nutrient use efficiency and environmental sustainability.
+
+Widespread adoption of soil fertility mapping can transform Indian agriculture
+by promoting data-driven soil management practices.

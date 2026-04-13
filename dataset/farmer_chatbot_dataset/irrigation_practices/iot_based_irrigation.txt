@@ -1,0 +1,19 @@
+IoT-based irrigation systems use Internet of Things technologies
+to monitor and control irrigation remotely.
+Sensors collect data on soil moisture,
+temperature,
+and humidity.
+
+The data is transmitted to cloud platforms
+and analyzed to optimize irrigation decisions.
+Farmers can control irrigation
+through mobile applications.
+
+IoT-based irrigation improves water-use efficiency,
+reduces wastage,
+and enhances crop productivity.
+It is a key component of smart agriculture.
+
+Adoption of IoT irrigation
+supports digital transformation
+in Indian agriculture.

@@ -1,0 +1,23 @@
+Crop water requirement refers to the total amount of water needed by a crop
+to complete its life cycle under specific climatic and soil conditions.
+In Indian agriculture, understanding crop water requirement is essential
+for efficient irrigation planning and water resource management.
+
+Different crops require different amounts of water depending on their growth habit,
+root system, duration, and physiological characteristics.
+Water-intensive crops such as rice and sugarcane require large quantities,
+while millets and pulses need comparatively less water.
+
+Water requirement varies across growth stages.
+Critical stages such as germination, flowering, and grain filling
+are highly sensitive to moisture stress.
+Water deficit during these stages leads to significant yield loss.
+
+Crop water requirement is influenced by climate,
+soil type, cropping pattern, and irrigation method.
+Accurate estimation helps avoid both over-irrigation and under-irrigation.
+
+Scientific estimation of crop water requirement
+improves water-use efficiency,
+reduces wastage,
+and enhances crop productivity in water-scarce regions.

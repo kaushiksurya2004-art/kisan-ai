@@ -1,0 +1,23 @@
+Bacterial blight is a serious bacterial disease affecting major crops such as rice, cotton, and several vegetables in India.
+It causes heavy yield losses, especially in regions with warm and humid climatic conditions. The disease affects leaves,
+stems, and sometimes grains, reducing both quantity and quality of produce.
+
+Initial symptoms include water-soaked streaks on leaf margins that gradually enlarge and turn yellow or brown.
+In rice, the disease causes drying of leaves from the tip downward, giving a scorched appearance.
+In severe cases, entire plants may wilt and die prematurely.
+
+Bacterial blight is caused by pathogenic bacteria that survive in infected seeds, crop residues, and irrigation water.
+The disease spreads rapidly through rain splash, wind, and contaminated farm tools.
+High nitrogen application and continuous flooding favor disease development.
+
+Favorable conditions include high humidity, warm temperatures, and heavy rainfall.
+Dense planting and poor field sanitation increase disease incidence.
+The bacteria enter plants through natural openings or wounds caused by insects.
+
+Preventive measures include the use of certified disease-free seeds and resistant varieties.
+Balanced fertilizer application, especially reduced nitrogen, helps lower susceptibility.
+Proper field sanitation and crop rotation reduce bacterial survival.
+
+Chemical control options are limited for bacterial diseases.
+Integrated disease management focusing on prevention, resistant varieties,
+and cultural practices is the most effective approach to manage bacterial blight.

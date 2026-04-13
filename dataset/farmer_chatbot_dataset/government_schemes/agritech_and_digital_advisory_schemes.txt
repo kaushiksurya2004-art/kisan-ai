@@ -1,0 +1,20 @@
+Agri-tech and digital advisory schemes aim to leverage information and communication
+technologies to improve agricultural productivity, decision-making, and farmer income.
+In India, digital agriculture initiatives support precision farming, real-time advisories,
+and efficient resource management.
+
+These schemes provide farmers with access to weather forecasts, market prices,
+crop advisories, and pest alerts through mobile applications, SMS services,
+and online portals. Digital platforms reduce information asymmetry and empower farmers
+to make timely and informed decisions.
+
+Government-supported initiatives encourage use of artificial intelligence,
+remote sensing, and data analytics in agriculture. Startups and agri-tech companies
+are supported to develop innovative solutions for farmers.
+
+Digital advisory schemes improve input-use efficiency, reduce crop loss,
+and enhance farm profitability. Language localization ensures accessibility
+for farmers across regions.
+
+Agri-tech initiatives play a key role in transforming Indian agriculture
+into a data-driven and technology-enabled sector.

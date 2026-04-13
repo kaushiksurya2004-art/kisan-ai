@@ -1,0 +1,21 @@
+Irrigation water quality is a critical factor influencing soil health, crop growth,
+and long-term agricultural sustainability in India. Water used for irrigation
+contains dissolved salts and minerals that can affect soil properties
+and plant performance depending on their concentration and composition.
+
+Good quality irrigation water supports healthy crop growth by ensuring
+proper nutrient uptake and maintaining favorable soil conditions.
+Poor quality water, especially with high salt content,
+can reduce crop yield, degrade soil structure,
+and cause nutrient imbalances.
+
+Water quality parameters include electrical conductivity,
+pH, sodium adsorption ratio, and presence of toxic elements.
+These parameters determine suitability of water for irrigation.
+
+Regular testing of irrigation water helps farmers make informed decisions
+on crop selection and management practices.
+Use of suitable crops and soil amendments reduces adverse effects.
+
+Proper water quality management ensures sustainable irrigation,
+protects soil health, and improves agricultural productivity.

@@ -1,0 +1,21 @@
+Irrigation scheduling refers to the process of determining
+when and how much water to apply to crops.
+Proper scheduling ensures optimal soil moisture
+and avoids both water stress and waterlogging.
+
+Critical growth stages such as germination,
+flowering, and grain filling
+require adequate water supply.
+Water stress during these stages
+results in significant yield loss.
+
+Scheduling can be based on crop growth stage,
+soil moisture status,
+climatic conditions,
+or scientific tools such as tensiometers.
+
+Efficient irrigation scheduling conserves water,
+reduces energy costs,
+and improves crop productivity.
+It is an essential component of modern irrigation management
+and sustainable farming practices.

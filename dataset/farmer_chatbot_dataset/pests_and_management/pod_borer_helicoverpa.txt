@@ -1,0 +1,18 @@
+Pod borer, scientifically known as Helicoverpa armigera, is one of the most destructive pests affecting pulses, cotton,
+tomato, and several vegetable crops in India. The pest causes direct yield loss by feeding on flowers, buds, pods, and
+fruits, making it a major constraint to crop productivity.
+
+The adult moth lays eggs on leaves and flower buds. After hatching, the larvae feed on tender plant parts and later bore
+into pods or fruits. Infested pods show holes, and seeds inside are partially or completely eaten. The larvae are highly
+mobile and can move from plant to plant, causing widespread damage.
+
+Pod borer infestation leads to flower drop, reduced pod formation, and poor grain quality. In vegetables, damaged fruits
+become unmarketable. The pest multiplies rapidly under warm and humid conditions and can complete several generations
+during a single cropping season.
+
+Continuous cropping, excessive use of nitrogen fertilizers, and absence of natural enemies favor pest outbreaks.
+The pest survives on multiple host plants, making management difficult.
+
+Management practices include use of pheromone traps for monitoring, removal of infested plant parts, and timely harvesting.
+Biological control using parasitoids and bio-pesticides is effective under low to moderate infestation. Chemical control
+should be need-based to avoid resistance. Integrated Pest Management is essential for sustainable control of pod borer.

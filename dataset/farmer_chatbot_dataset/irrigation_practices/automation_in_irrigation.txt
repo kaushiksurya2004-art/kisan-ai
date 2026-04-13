@@ -1,0 +1,21 @@
+Automation in irrigation involves the use of controllers,
+sensors, and software
+to manage irrigation operations automatically.
+It reduces labor dependency
+and improves irrigation efficiency.
+
+Automated systems schedule irrigation
+based on soil moisture,
+weather data,
+and crop requirements.
+They ensure precise water application.
+
+Automation reduces human error,
+saves water,
+and improves crop yield.
+It is widely used in greenhouses
+and high-value crop cultivation.
+
+Integration of automation
+supports precision farming
+and sustainable water management.

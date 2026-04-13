@@ -1,0 +1,18 @@
+Soil salinity and sodicity are major forms of land degradation affecting agricultural productivity in India,
+especially in arid and semi-arid regions. Saline soils contain excessive soluble salts, while sodic soils
+have high levels of exchangeable sodium that deteriorate soil structure and reduce crop growth.
+
+Salinity affects crops by creating osmotic stress, which reduces the ability of plant roots to absorb water.
+Sodicity causes dispersion of soil particles, leading to poor infiltration, surface crusting, and restricted
+root development. Crops grown in such soils show poor germination, stunted growth, leaf burn, and reduced yield.
+
+These problem soils develop due to improper irrigation practices, use of saline water, poor drainage,
+high evaporation rates, and natural accumulation of salts. Canal irrigation without adequate drainage
+has accelerated salinity and sodicity in many regions.
+
+Management involves improving drainage, leaching soluble salts with good quality water,
+and applying soil amendments such as gypsum to replace sodium with calcium.
+Use of salt-tolerant crop varieties and proper irrigation scheduling reduces damage.
+
+Integrated reclamation practices combined with organic matter addition
+restore soil productivity and ensure sustainable land use.

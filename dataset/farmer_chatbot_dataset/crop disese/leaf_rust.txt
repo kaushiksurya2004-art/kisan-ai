@@ -1,0 +1,18 @@
+Leaf rust is a major fungal disease affecting cereal crops such as wheat, barley,
+and oats in India. It causes significant yield losses by reducing the photosynthetic
+capacity of plants and weakening crop vigor.
+
+Symptoms appear as small orange to reddish-brown pustules on the leaf surface.
+As the disease progresses, pustules rupture and release spores, spreading the
+infection rapidly. Severe infection causes premature leaf drying.
+
+The pathogen survives on crop residues and alternate host plants.
+Warm temperatures combined with high humidity favor disease development.
+Wind plays a major role in long-distance spore dispersal.
+
+Dense planting, continuous cultivation of susceptible varieties,
+and excess nitrogen fertilization increase disease severity.
+
+Management includes use of resistant varieties, timely sowing,
+and balanced fertilization. Fungicide application at early stages
+helps control leaf rust. Integrated disease management ensures yield stability.

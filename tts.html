@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kisan AI — TTS Debugger</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #020d06; color: #f0fdf4; padding: 20px; }
+  h1 { color: #4ade80; margin-bottom: 4px; }
+  .sub { color: rgba(74,222,128,0.5); font-size: 12px; letter-spacing: 3px; margin-bottom: 24px; }
+  .card { background: rgba(6,18,9,0.9); border: 1px solid rgba(74,222,128,0.2); border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+  h2 { color: #4ade80; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
+  .log { background: #000; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 12px; color: #4ade80; max-height: 200px; overflow-y: auto; white-space: pre-wrap; word-break: break-all; }
+  .voice-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .voice-chip { padding: 4px 10px; border-radius: 20px; font-size: 11px; cursor: pointer; transition: all 0.2s; }
+  .voice-indian { background: rgba(22,163,74,0.2); border: 1px solid #4ade80; color: #4ade80; }
+  .voice-other  { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #9ca3af; }
+  .voice-chip:hover { transform: scale(1.05); }
+  button { background: linear-gradient(135deg,#166534,#15803d); color: white; border: none;
+           border-radius: 10px; padding: 8px 18px; cursor: pointer; font-size: 13px;
+           transition: all 0.2s; margin: 4px; }
+  button:hover { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(22,163,74,0.4); }
+  button.danger { background: linear-gradient(135deg,#7f1d1d,#dc2626); }
+  select { background: #061209; color: #f0fdf4; border: 1px solid rgba(74,222,128,0.3);
+           border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+  textarea { background: #061209; color: #f0fdf4; border: 1px solid rgba(74,222,128,0.3);
+             border-radius: 8px; padding: 10px; font-size: 13px; width: 100%; resize: vertical; }
+  .status { padding: 6px 12px; border-radius: 8px; font-size: 12px; display: inline-block; margin-top: 8px; }
+  .ok  { background: rgba(22,163,74,0.2); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); }
+  .bad { background: rgba(220,38,38,0.2); color: #fca5a5; border: 1px solid rgba(220,38,38,0.3); }
+  .warn { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  #gtts-audio { margin-top: 10px; display: block; }
+  .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: rgba(245,158,11,0.2);
+         color: #fcd34d; border: 1px solid rgba(245,158,11,0.3); vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<h1>🌾 Kisan AI — TTS Debugger</h1>
+<div class="sub">OPEN IN CHROME · DIAGNOSE REGIONAL LANGUAGE TTS</div>
+
+<!-- ── STEP 1: System Check ── -->
+<div class="card">
+  <h2>Step 1 · System Check</h2>
+  <div id="sys-check"></div>
+  <button onclick="runSystemCheck()">🔍 Run System Check</button>
+</div>
+
+<!-- ── STEP 2: Voice Inventory ── -->
+<div class="card">
+  <h2>Step 2 · Available Voices <span class="tag">click any voice to test it</span></h2>
+  <div class="row">
+    <button onclick="loadVoices()">🔄 Refresh Voices</button>
+    <button onclick="filterIndian()">🇮🇳 Show Indian Only</button>
+    <button onclick="showAll()">🌍 Show All</button>
+    <span id="voice-count" style="color:rgba(74,222,128,0.6);font-size:12px;"></span>
+  </div>
+  <div id="voice-list" class="voice-list"></div>
+  <div class="log" id="voice-log" style="margin-top:12px;max-height:120px;"></div>
+</div>
+
+<!-- ── STEP 3: Web Speech Test ── -->
+<div class="card">
+  <h2>Step 3 · Web Speech API Test</h2>
+  <div class="row">
+    <select id="lang-sel">
+      <option value="ta-IN">Tamil (ta-IN)</option>
+      <option value="hi-IN">Hindi (hi-IN)</option>
+      <option value="te-IN">Telugu (te-IN)</option>
+      <option value="ml-IN">Malayalam (ml-IN)</option>
+      <option value="kn-IN">Kannada (kn-IN)</option>
+      <option value="en-IN">English India (en-IN)</option>
+    </select>
+    <select id="rate-sel">
+      <option value="0.7">Slow (0.7)</option>
+      <option value="0.82" selected>Normal (0.82)</option>
+      <option value="1.0">Fast (1.0)</option>
+    </select>
+  </div>
+  <textarea id="test-text" rows="3">வணக்கம். நான் கிசான் AI. உங்கள் பயிர்களுக்கு சிறந்த ஆலோசனை வழங்குகிறேன். தக்காளி விலை ஒரு கிலோவிற்கு 30 ரூபாய்.</textarea>
+  <div class="row" style="margin-top:8px;">
+    <button onclick="testWebSpeech()">▶ Test Web Speech</button>
+    <button class="danger" onclick="stopAll()">⏹ Stop</button>
+    <button onclick="setLangText()">📝 Load Sample Text</button>
+  </div>
+  <div id="ws-status"></div>
+  <div class="log" id="ws-log" style="margin-top:8px;"></div>
+</div>
+
+<!-- ── STEP 4: gTTS Test ── -->
+<div class="card">
+  <h2>Step 4 · gTTS (Python) Connection Test</h2>
+  <p style="color:rgba(240,253,244,0.5);font-size:12px;margin-bottom:12px;">
+    Run this Python snippet in your terminal to verify gTTS works for each language.
+    If it generates MP3s, gTTS is fine and the issue is in Streamlit's HTML rendering.
+  </p>
+  <div class="log">python3 - &lt;&lt;'EOF'
+from gtts import gTTS
+import io, os
+
+tests = {
+    "ta": "வணக்கம். தக்காளி விலை முப்பது ரூபாய்.",
+    "hi": "नमस्ते। टमाटर की कीमत तीस रुपये है।",
+    "te": "నమస్కారం. టమాట ధర ముప్పై రూపాయలు.",
+    "ml": "നമസ്കാരം. തക്കാളി വില മുപ്പത് രൂപ.",
+    "kn": "ನಮಸ್ಕಾರ. ಟೊಮ್ಯಾಟೊ ಬೆಲೆ ಮೂವತ್ತು ರೂಪಾಯಿ.",
+}
+
+for lang, text in tests.items():
+    try:
+        buf = io.BytesIO()
+        gTTS(text=text, lang=lang, slow=False).write_to_fp(buf)
+        size = buf.tell()
+        print(f"✅ {lang}: {size} bytes — OK")
+    except Exception as e:
+        print(f"❌ {lang}: {e}")
+EOF</div>
+  <button onclick="copyPython()">📋 Copy Python Test</button>
+  <div id="copy-status"></div>
+</div>
+
+<!-- ── STEP 5: Diagnosis & Fix ── -->
+<div class="card">
+  <h2>Step 5 · Diagnosis & Chrome-Specific Fix</h2>
+  <div id="diagnosis"></div>
+  <button onclick="runDiagnosis()">🧪 Run Full Diagnosis</button>
+</div>
+
+<!-- ── STEP 6: Direct Audio Test ── -->
+<div class="card">
+  <h2>Step 6 · Direct Audio Playback Test</h2>
+  <p style="color:rgba(240,253,244,0.5);font-size:12px;margin-bottom:12px;">
+    Paste a base64 MP3 string here (from a gTTS-generated file) to test if Chrome can play it inline.
+  </p>
+  <div class="row">
+    <button onclick="testSineWave()">🔊 Test Audio (Sine Wave)</button>
+    <button onclick="testAutoplay()">▶ Test Autoplay Policy</button>
+  </div>
+  <div id="audio-status"></div>
+  <audio id="gtts-audio" controls style="display:none;"></audio>
+</div>
+
+<script>
+// ── Helpers ──────────────────────────────────────────────────────────────────
+function log(id, msg, type='info') {
+  const el = document.getElementById(id);
+  const colors = { info:'#4ade80', warn:'#fcd34d', error:'#fca5a5', ok:'#86efac' };
+  el.innerHTML += `<span style="color:${colors[type]||'#4ade80'}">[${new Date().toLocaleTimeString()}] ${msg}\n</span>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+function setStatus(id, msg, type='ok') {
+  document.getElementById(id).innerHTML =
+    `<div class="status ${type}">${msg}</div>`;
+}
+
+// ── Sample texts per language ─────────────────────────────────────────────────
+const SAMPLES = {
+  'ta-IN': 'வணக்கம். நான் கிசான் AI. உங்கள் பயிர்களுக்கு சிறந்த ஆலோசனை வழங்குகிறேன். தக்காளி விலை ஒரு கிலோவிற்கு 30 ரூபாய்.',
+  'hi-IN': 'नमस्ते। मैं किसान AI हूँ। आपकी फसलों के लिए सर्वोत्तम सलाह देता हूँ। टमाटर की कीमत 30 रुपये प्रति किलो है।',
+  'te-IN': 'నమస్కారం. నేను కిసాన్ AI. మీ పంటలకు అత్యుత్తమ సలహా అందిస్తున్నాను. టమాట ధర కిలోకు 30 రూపాయలు.',
+  'ml-IN': 'നമസ്കാരം. ഞാൻ കിസാൻ AI ആണ്. നിങ്ങളുടെ വിളകൾക്ക് മികച്ച ഉപദേശം നൽകുന്നു. തക്കാളി വില കിലോയ്ക്ക് 30 രൂപ.',
+  'kn-IN': 'ನಮಸ್ಕಾರ. ನಾನು ಕಿಸಾನ್ AI. ನಿಮ್ಮ ಬೆಳೆಗಳಿಗೆ ಅತ್ಯುತ್ತಮ ಸಲಹೆ ನೀಡುತ್ತೇನೆ. ಟೊಮ್ಯಾಟೊ ಬೆಲೆ ಕಿಲೋಗೆ 30 ರೂಪಾಯಿ.',
+  'en-IN': 'Hello. I am Kisan AI. I provide the best advice for your crops. Tomato price is 30 rupees per kilogram.',
+};
+
+function setLangText() {
+  const lang = document.getElementById('lang-sel').value;
+  document.getElementById('test-text').value = SAMPLES[lang] || SAMPLES['en-IN'];
+}
+
+// ── Step 1: System Check ─────────────────────────────────────────────────────
+function runSystemCheck() {
+  const el = document.getElementById('sys-check');
+  const checks = [];
+
+  // Speech Synthesis API
+  if ('speechSynthesis' in window) {
+    checks.push({ label: 'Web Speech API', status: 'ok', detail: 'Available' });
+  } else {
+    checks.push({ label: 'Web Speech API', status: 'bad', detail: '❌ Not available — wrong browser' });
+  }
+
+  // Chrome detection
+  const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
+  checks.push({
+    label: 'Browser',
+    status: isChrome ? 'ok' : 'warn',
+    detail: isChrome ? '✅ Chrome detected' : '⚠ Not Chrome — regional voices may be missing'
+  });
+
+  // User Agent
+  checks.push({ label: 'User Agent', status: 'ok', detail: navigator.userAgent.substring(0,80) });
+
+  // Autoplay policy
+  checks.push({ label: 'Autoplay', status: 'warn', detail: 'Chrome blocks autoplay without user interaction. See Step 6.' });
+
+  // Online status
+  checks.push({ label: 'Network', status: navigator.onLine ? 'ok' : 'bad',
+    detail: navigator.onLine ? '✅ Online (gTTS needs internet)' : '❌ Offline — gTTS will fail' });
+
+  el.innerHTML = checks.map(c =>
+    `<div class="status ${c.status}" style="display:block;margin:4px 0;">
+      <strong>${c.label}:</strong> ${c.detail}
+    </div>`
+  ).join('');
+}
+
+// ── Step 2: Voice Inventory ──────────────────────────────────────────────────
+let allVoices = [];
+const INDIAN_LANGS = ['ta','hi','te','ml','kn','mr','gu','pa','bn','or','as','en-IN'];
+
+function loadVoices() {
+  allVoices = window.speechSynthesis.getVoices();
+  if (allVoices.length === 0) {
+    // Chrome loads voices async — wait
+    window.speechSynthesis.onvoiceschanged = () => {
+      allVoices = window.speechSynthesis.getVoices();
+      renderVoices(allVoices);
+    };
+    log('voice-log', 'Voices not loaded yet — waiting for onvoiceschanged...', 'warn');
+    return;
+  }
+  renderVoices(allVoices);
+}
+
+function renderVoices(voices) {
+  const list = document.getElementById('voice-list');
+  const logEl = document.getElementById('voice-log');
+  logEl.innerHTML = '';
+  list.innerHTML = '';
+  document.getElementById('voice-count').textContent = `${voices.length} voices found`;
+
+  const indian = voices.filter(v => INDIAN_LANGS.some(l => v.lang.toLowerCase().startsWith(l)));
+  const other  = voices.filter(v => !INDIAN_LANGS.some(l => v.lang.toLowerCase().startsWith(l)));
+
+  log('voice-log', `Total: ${voices.length} | Indian: ${indian.length} | Other: ${other.length}`);
+
+  if (indian.length === 0) {
+    log('voice-log',
+      '⚠ NO INDIAN VOICES FOUND!\n' +
+      'Fix: Go to Chrome Settings → Manage languages → Add Tamil/Hindi/Telugu etc.\n' +
+      'OR: System Settings → Language → Add regional language pack\n' +
+      'On Windows: Settings → Time & Language → Language → Add a language\n' +
+      'On Mac: System Preferences → Language & Region → + button\n' +
+      'On Android Chrome: Settings → Languages → Add language', 'error');
+  } else {
+    log('voice-log', `✅ Indian voices: ${indian.map(v=>v.name+' ('+v.lang+')').join(', ')}`,'ok');
+  }
+
+  voices.forEach(v => {
+    const isIndian = INDIAN_LANGS.some(l => v.lang.toLowerCase().startsWith(l));
+    const chip = document.createElement('div');
+    chip.className = `voice-chip ${isIndian ? 'voice-indian' : 'voice-other'}`;
+    chip.textContent = `${v.name} (${v.lang})`;
+    chip.title = `Local: ${v.localService} | Default: ${v.default}`;
+    chip.onclick = () => testVoice(v);
+    list.appendChild(chip);
+  });
+}
+
+function testVoice(voice) {
+  window.speechSynthesis.cancel();
+  const langCode = voice.lang;
+  const text = SAMPLES[langCode] || SAMPLES[langCode.substring(0,2)+'-IN'] || SAMPLES['en-IN'];
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice; u.lang = voice.lang; u.rate = 0.82;
+  u.onstart = () => log('voice-log', `▶ Speaking with: ${voice.name} (${voice.lang})`, 'ok');
+  u.onend   = () => log('voice-log', `✅ Done: ${voice.name}`, 'ok');
+  u.onerror = (e) => log('voice-log', `❌ Error with ${voice.name}: ${e.error}`, 'error');
+  window.speechSynthesis.speak(u);
+}
+
+function filterIndian() {
+  renderVoices(allVoices.filter(v => INDIAN_LANGS.some(l => v.lang.toLowerCase().startsWith(l))));
+}
+function showAll() { renderVoices(allVoices); }
+
+// ── Step 3: Web Speech Test ──────────────────────────────────────────────────
+function testWebSpeech() {
+  const lang  = document.getElementById('lang-sel').value;
+  const rate  = parseFloat(document.getElementById('rate-sel').value);
+  const text  = document.getElementById('test-text').value.trim();
+  const logEl = document.getElementById('ws-log');
+  logEl.innerHTML = '';
+
+  if (!window.speechSynthesis) {
+    setStatus('ws-status', '❌ Web Speech not supported', 'bad'); return;
+  }
+
+  window.speechSynthesis.cancel();
+  const voices = window.speechSynthesis.getVoices();
+  const short  = lang.split('-')[0];
+
+  log('ws-log', `Lang: ${lang} | Short: ${short} | Rate: ${rate}`);
+  log('ws-log', `Text (${text.length} chars): ${text.substring(0,60)}...`);
+  log('ws-log', `Available voices: ${voices.length}`);
+
+  // Find best voice — same 3-tier logic as app.py
+  let picked = voices.find(v => v.lang === lang)
+            || voices.find(v => v.lang.toLowerCase().startsWith(short))
+            || voices.find(v => v.lang === 'en-IN')
+            || null;
+
+  if (picked) {
+    log('ws-log', `✅ Voice selected: ${picked.name} (${picked.lang})`, 'ok');
+  } else {
+    log('ws-log', `⚠ No matching voice for ${lang} — using browser default`, 'warn');
+  }
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang  = lang;
+  u.rate  = rate;
+  u.pitch = 1.0;
+  if (picked) u.voice = picked;
+
+  u.onstart = () => {
+    log('ws-log', '🔊 Speaking started...', 'ok');
+    setStatus('ws-status', '🔊 Speaking...', 'ok');
+  };
+  u.onend = () => {
+    log('ws-log', '✅ Speech complete', 'ok');
+    setStatus('ws-status', '✅ Done', 'ok');
+  };
+  u.onerror = (e) => {
+    log('ws-log', `❌ Error: ${e.error}`, 'error');
+    setStatus('ws-status', `❌ Error: ${e.error}`, 'bad');
+  };
+
+  window.speechSynthesis.speak(u);
+  setStatus('ws-status', '⏳ Starting...', 'warn');
+}
+
+function stopAll() {
+  window.speechSynthesis.cancel();
+  setStatus('ws-status', 'Stopped', 'warn');
+}
+
+// ── Step 4: Copy Python ───────────────────────────────────────────────────────
+function copyPython() {
+  const code = document.querySelector('.log').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    setStatus('copy-status', '✅ Copied to clipboard!', 'ok');
+  }).catch(() => {
+    setStatus('copy-status', '⚠ Copy failed — select manually', 'warn');
+  });
+}
+
+// ── Step 5: Full Diagnosis ────────────────────────────────────────────────────
+function runDiagnosis() {
+  const el = document.getElementById('diagnosis');
+  const voices = window.speechSynthesis.getVoices();
+  const indian = voices.filter(v => INDIAN_LANGS.some(l => v.lang.toLowerCase().startsWith(l)));
+  const hasTA  = voices.some(v => v.lang.toLowerCase().startsWith('ta'));
+  const hasHI  = voices.some(v => v.lang.toLowerCase().startsWith('hi'));
+  const hasTTS = 'speechSynthesis' in window;
+  const isChrome = /Chrome/.test(navigator.userAgent);
+
+  let html = '';
+  const issues = [];
+  const fixes  = [];
+
+  if (!hasTTS) {
+    issues.push('Web Speech API not available');
+    fixes.push('Switch to Chrome browser');
+  }
+
+  if (voices.length === 0) {
+    issues.push('No voices loaded yet (async issue)');
+    fixes.push('Click "Refresh Voices" in Step 2, wait 2 seconds, then retry');
+  }
+
+  if (indian.length === 0 && voices.length > 0) {
+    issues.push('NO Indian language voices installed on this system');
+    fixes.push(`
+      <strong>Install Indian voices on your OS:</strong><br>
+      • <strong>Windows 10/11:</strong> Settings → Time & Language → Language → Add a language → choose Tamil/Hindi/Telugu etc. → Install<br>
+      • <strong>macOS:</strong> System Preferences → Accessibility → Spoken Content → Manage Voices → Add Tamil/Hindi<br>
+      • <strong>Android Chrome:</strong> Settings → Accessibility → Text-to-speech → Google TTS → Install voice data<br>
+      • <strong>Linux:</strong> <code>sudo apt install espeak-ng-data</code> then install lang pack<br>
+      <br>
+      <strong>OR use the gTTS (server-side) approach</strong> — this is the most reliable fix.
+      gTTS generates MP3 on the server using Google's TTS API and sends it as base64 audio.
+      This does NOT need any browser voice installation.
+    `);
+  }
+
+  // gTTS recommendation
+  fixes.push(`
+    <strong>Best fix for Streamlit + regional languages:</strong><br>
+    Use gTTS exclusively (no Web Speech fallback). The MP3 path always works in Chrome 
+    regardless of installed voices. The issue is the gTTS background thread may not 
+    complete before Streamlit re-renders. See the optimized app.py below.
+  `);
+
+  // Autoplay policy
+  issues.push('Chrome autoplay policy blocks audio without user gesture');
+  fixes.push('User must click the ▶ play button on first load. After one interaction, autoplay works.');
+
+  html += `<div style="margin-bottom:12px;color:rgba(240,253,244,0.7);font-size:13px;">
+    Voices found: <strong style="color:#4ade80">${voices.length}</strong> &nbsp;|&nbsp;
+    Indian voices: <strong style="color:${indian.length>0?'#4ade80':'#fca5a5'}">${indian.length}</strong> &nbsp;|&nbsp;
+    Tamil: <strong style="color:${hasTA?'#4ade80':'#fca5a5'}">${hasTA?'✅':'❌'}</strong> &nbsp;
+    Hindi: <strong style="color:${hasHI?'#4ade80':'#fca5a5'}">${hasHI?'✅':'❌'}</strong>
+  </div>`;
+
+  html += issues.map((iss, i) => `
+    <div style="margin-bottom:12px;">
+      <div class="status bad">⚠ Issue ${i+1}: ${iss}</div>
+      <div style="background:rgba(22,163,74,0.08);border:1px solid rgba(74,222,128,0.15);
+           border-radius:8px;padding:12px;margin-top:6px;font-size:12px;color:#86efac;line-height:1.6;">
+        💡 Fix: ${fixes[i]||'See gTTS approach above'}
+      </div>
+    </div>
+  `).join('');
+
+  el.innerHTML = html;
+}
+
+// ── Step 6: Audio Tests ───────────────────────────────────────────────────────
+function testSineWave() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 440;
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
+    osc.start(); osc.stop(ctx.currentTime + 1.5);
+    setStatus('audio-status', '✅ Audio output works (you should hear a beep)', 'ok');
+  } catch(e) {
+    setStatus('audio-status', `❌ Audio failed: ${e.message}`, 'bad');
+  }
+}
+
+function testAutoplay() {
+  // Create a tiny silent MP3 to test autoplay policy
+  const silentMP3 = 'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjI5LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAADIADMzMzMzMzMzMzMzMzMzMzMDcJHrrHSgvFpsYxqb6g97uaQTd2kE31rPUeDZTeDsjVq//////////////////////////////////////////////////////////////////8AAAAATGF2YzU4LjU0AAAAAAAAAAAAAAAAJAAAAAAAAAAAAyApS0QFAAAAAAAAAAAAAAAAAAAAAP/7kGQAAANUAGoAAAAACWgABoQAAABwhAA+AgAADiU65INNXNQYFK5WO5KI4UKDJV7XVVUJ36UCVRCQLGYW7ST7IFNM6ZWHASIM//8QAAAAAACcijrCfZBuqDzBWp3qSrBEZCqBUfQVz4CWGHWF91iaEw/7kGQAAANUAGoAAAAACWgABoQAAABwhAA+AgAADiU65INNXNQYFK5WO5KI4UKDJV7XVVUJ36UCVRCQLGYW7ST7IFNM6ZWHASIM//8QAAAAAACcijrCfZBuqDzBWp3qSrBEZCqBUfQVz4CWGHWF91iaEw/7kGQAAANUAGoAAAAACWgABoQAAABwhAA+AgAADiU65INNXNQYFK5WO5KI4UKDJV7XVVUJ36UCVRCQLGYW7ST7IFNM6ZWHASIM//8QAAAACcijrCfZBuqDzBWp3qSrBEZCqBUfQVz4CWGHWF91iaEw';
+  const audio = new Audio('data:audio/mp3;base64,' + silentMP3);
+  audio.play()
+    .then(() => setStatus('audio-status', '✅ Autoplay allowed! gTTS audio will auto-play.', 'ok'))
+    .catch(e => setStatus('audio-status', `⚠ Autoplay blocked: ${e.message}\nUser must click ▶ button first. This is Chrome policy.`, 'warn'));
+}
+
+// ── Auto-run on load ──────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  runSystemCheck();
+  // Delay voice load — Chrome needs a moment
+  setTimeout(() => {
+    loadVoices();
+    runDiagnosis();
+  }, 800);
+});
+</script>
+</body>
+</html>

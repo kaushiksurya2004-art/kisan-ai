@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "references": [
+            "01_tomato_fertilizer.txt"
+        ]
+    },
+    {
+        "id": 2,
+        "references": [
+            "02_groundnut_soil_ph.txt"
+        ]
+    },
+    {
+        "id": 3,
+        "references": [
+            "03_paddy_tillering_irrigation.txt"
+        ]
+    },
+    {
+        "id": 4,
+        "references": [
+            "04_wheat_sowing_season.txt"
+        ]
+    },
+    {
+        "id": 5,
+        "references": [
+            "05_potato_late_blight.txt"
+        ]
+    },
+    {
+        "id": 6,
+        "references": [
+            "06_chili_leaf_curl.txt"
+        ]
+    },
+    {
+        "id": 7,
+        "references": [
+            "07_grape_powdery_mildew.txt"
+        ]
+    },
+    {
+        "id": 8,
+        "references": [
+            "08_rice_blast.txt"
+        ]
+    },
+    {
+        "id": 9,
+        "references": [
+            "09_cotton_whitefly.txt"
+        ]
+    },
+    {
+        "id": 10,
+        "references": [
+            "10_aphids_management.txt"
+        ]
+    },
+    {
+        "id": 11,
+        "references": [
+            "11_coconut_rhino_beetle.txt"
+        ]
+    },
+    {
+        "id": 12,
+        "references": [
+            "12_soil_testing_importance.txt"
+        ]
+    },
+    {
+        "id": 13,
+        "references": [
+            "13_fruit_quality_nutrition.txt"
+        ]
+    },
+    {
+        "id": 14,
+        "references": [
+            "14_saline_soil_management.txt"
+        ]
+    },
+    {
+        "id": 15,
+        "references": [
+            "15_pm_kisan_eligibility.txt"
+        ]
+    },
+    {
+        "id": 16,
+        "references": [
+            "16_pm_fasal_bima_benefits.txt"
+        ]
+    },
+    {
+        "id": 17,
+        "references": [
+            "17_banana_irrigation.txt"
+        ]
+    },
+    {
+        "id": 18,
+        "references": [
+            "18_sugarcane_water_requirement.txt"
+        ]
+    },
+    {
+        "id": 19,
+        "references": [
+            "19_crop_rotation.txt"
+        ]
+    },
+    {
+        "id": 20,
+        "references": [
+            "20_mulching_benefits.txt"
+        ]
+    }
+]

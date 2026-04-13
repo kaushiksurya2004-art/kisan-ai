@@ -1,0 +1,7 @@
+.env
+.streamlit/secrets.toml
+__pycache__/
+.venv/
+faiss_setup.ipynb
+.ipynb_checkpoints/faiss_setup.ipynb 
+.ipynb_checkpoints/ 

@@ -1,0 +1,21 @@
+Decision Support Systems (DSS) for irrigation
+provide farmers with data-driven recommendations
+on when and how much to irrigate.
+These systems integrate climate,
+soil,
+crop,
+and water data.
+
+DSS tools help optimize irrigation scheduling,
+reduce water consumption,
+and improve yield.
+They are especially useful
+in water-scarce regions.
+
+With advancements in AI and data analytics,
+irrigation DSS are becoming more accurate
+and farmer-friendly.
+
+Decision support systems
+enhance irrigation efficiency
+and promote sustainable water management.

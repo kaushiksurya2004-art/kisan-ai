@@ -1,0 +1,16 @@
+Soil pH is a measure of soil acidity or alkalinity and greatly influences nutrient availability
+and crop growth. In Indian soils, improper pH is a major factor limiting crop productivity.
+
+Acidic soils reduce availability of nutrients such as phosphorus,
+calcium, and magnesium, while increasing toxicity of aluminum and iron.
+Alkaline soils restrict availability of micronutrients.
+
+Liming is the most effective practice to correct soil acidity.
+Application of lime increases soil pH, improves nutrient availability,
+and enhances microbial activity.
+
+Proper soil testing is essential to determine lime requirement.
+Over-liming should be avoided as it may induce micronutrient deficiencies.
+
+Maintaining optimal soil pH ensures efficient nutrient use,
+healthy crop growth, and sustainable soil management.

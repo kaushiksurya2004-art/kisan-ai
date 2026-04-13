@@ -1,0 +1,23 @@
+Evapotranspiration is the combined loss of water
+from soil surface through evaporation
+and from plants through transpiration.
+It is a key concept in irrigation scheduling and water management.
+
+Evapotranspiration depends on climatic factors such as temperature,
+solar radiation, wind speed, and humidity.
+Crop characteristics and growth stage
+also influence transpiration rate.
+
+Higher evapotranspiration increases crop water demand.
+Understanding evapotranspiration helps determine
+how much water should be applied and when.
+
+Methods such as pan evaporation,
+weather-based equations,
+and sensor-based measurements
+are used to estimate evapotranspiration.
+
+Proper management based on evapotranspiration
+ensures optimal soil moisture,
+conserves water,
+and improves irrigation efficiency.

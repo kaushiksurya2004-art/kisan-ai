@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "query": "What is the best fertilizer for tomato crop?"
+    },
+    {
+        "id": 2,
+        "query": "What is the ideal soil pH for groundnut?"
+    },
+    {
+        "id": 3,
+        "query": "How much irrigation does paddy require during tillering stage?"
+    },
+    {
+        "id": 4,
+        "query": "What season is best for sowing wheat in India?"
+    },
+    {
+        "id": 5,
+        "query": "How to control late blight in potato?"
+    },
+    {
+        "id": 6,
+        "query": "What are symptoms of leaf curl disease in chili?"
+    },
+    {
+        "id": 7,
+        "query": "How to prevent powdery mildew in grapes?"
+    },
+    {
+        "id": 8,
+        "query": "What causes blast disease in rice?"
+    },
+    {
+        "id": 9,
+        "query": "How to control whitefly infestation in cotton?"
+    },
+    {
+        "id": 10,
+        "query": "What is an effective method to manage aphids in vegetables?"
+    },
+    {
+        "id": 11,
+        "query": "How to protect coconut from rhinoceros beetle?"
+    },
+    {
+        "id": 12,
+        "query": "Why is soil testing important before cultivation?"
+    },
+    {
+        "id": 13,
+        "query": "What nutrients are essential for improving fruit quality?"
+    },
+    {
+        "id": 14,
+        "query": "How to manage saline soil for crop cultivation?"
+    },
+    {
+        "id": 15,
+        "query": "Who is eligible for PM-KISAN scheme?"
+    },
+    {
+        "id": 16,
+        "query": "What are benefits of Pradhan Mantri Fasal Bima Yojana?"
+    },
+    {
+        "id": 17,
+        "query": "Which irrigation method is suitable for banana cultivation?"
+    },
+    {
+        "id": 18,
+        "query": "How much water does sugarcane require annually?"
+    },
+    {
+        "id": 19,
+        "query": "What is crop rotation and why is it important?"
+    },
+    {
+        "id": 20,
+        "query": "Why is mulching beneficial for crop growth?"
+    }
+]

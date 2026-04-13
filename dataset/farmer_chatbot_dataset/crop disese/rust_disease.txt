@@ -1,0 +1,16 @@
+Rust disease is a fungal disease commonly affecting cereal crops such as wheat, barley, and maize, as well as pulses
+and vegetables. It is characterized by the formation of rust-colored pustules on leaves, stems, and sometimes grains.
+Rust diseases cause significant yield losses and reduce grain quality.
+
+Symptoms appear as small yellow or orange spots that later develop into powdery rust-colored pustules. These pustules
+rupture and release spores, spreading the disease rapidly. In severe cases, plants become weak and lodge easily.
+
+Rust pathogens spread through wind-borne spores and develop rapidly under moderate temperatures and high humidity.
+Extended cloudy weather and dew formation favor disease development. Continuous cultivation of susceptible varieties
+increases risk.
+
+Management includes timely sowing, use of resistant varieties, and balanced fertilization. Removal of volunteer plants
+and alternate hosts reduces disease spread.
+
+Fungicide application at early stages helps control rust disease. Integrated disease management ensures sustainable
+control and yield stability.

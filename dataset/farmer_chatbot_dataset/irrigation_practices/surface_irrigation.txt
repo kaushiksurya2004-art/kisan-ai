@@ -1,0 +1,20 @@
+Surface irrigation is one of the oldest and most widely used irrigation methods in India.
+In this method, water is applied directly to the soil surface and allowed to flow over the field.
+It is commonly practiced for crops such as rice, wheat, sugarcane, and fodder crops.
+
+Types of surface irrigation include flood irrigation, basin irrigation,
+border strip irrigation, and furrow irrigation.
+Flood irrigation is simple but inefficient due to high water losses.
+Basin irrigation is suitable for orchards and rice fields.
+
+Surface irrigation requires level fields and proper land preparation.
+Uneven fields result in poor water distribution and waterlogging in some areas.
+Excess water application leads to nutrient leaching and soil salinity problems.
+
+Despite its limitations, surface irrigation is popular due to low initial cost
+and ease of operation. However, it has low water-use efficiency
+and is not suitable for water-scarce regions.
+
+Improved land leveling, proper scheduling,
+and integration with modern practices can enhance
+the efficiency of surface irrigation systems.
